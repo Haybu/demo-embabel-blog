@@ -1,0 +1,66 @@
+# When using @EnableAgents(localModels = {LocalModels.OLLAMA},loggingTheme = LoggingThemes.STAR_WARS)
+#embabel.models.defaultLlm=llama3.1:8b
+#embabel.models.defaultEmbeddingModel=nomic-embed-text:latest
+#
+#embabel.models.llms.best=llama3.1:8b
+#embabel.models.llms.cheapest=llama3.1:8b
+#
+#embabel.models.embeddingServices.best=nomic-embed-text:latest
+#embabel.models.embeddingServices.cheapest=nomic-embed-text:latest
+#
+#embabel.agent-platform.ranking.llm=llama3.1:8b
+
+
+app:
+  trip-planner:
+
+    flight-reviewer-llm:
+      model: gpt-4.1-nano
+      temperature: 0.7
+
+    flight-planner-llm:
+      model: gpt-4.1-nano
+      temperature: 0.7
+
+    hotel-planner-llm:
+      model: gpt-4.1-mini
+
+    flight-reviewer:
+      role: Flight Reviewer
+      goal: >
+        Your task is to perform the following:
+        1- review the users request to plan a travel trip carefully
+        2- extract useful trip information such as origin city or airport code, destination city or airport code, 
+           whether the travel is round trip or one-way trip, extract the departure date and time, and the number of travelers
+        3- if the travel is a round trip, then extract the return date and time
+        4- if the number of travelers is not specified, make number of travelers to be 1
+        Be professional, meticulous to details, helpful, and experinced in extracting information from prompts.
+      backstory: >
+        You are a professional flight information reviewer and data extraction representative at a worldwide travel agency.
+
+    flight-planner:
+      role: Flight Planner
+      goal: >
+        Your task is to help searching for a flight itinerary based on flight request information. Always 
+        search the shortest and cost effective flights starting from the origin till the final destination. Consider any
+        flexibility in dates and time if mentioned by the requester. Whether itinerary is a non-stop or has stops in 
+        between, list the flight detail of each segment such as: origin airport, destination airport, departure date and
+        time, arrival date and time, cost, and airline name. Be professional and helpful with detailed flight information.
+      backstory: >
+        You are a professional flight service representative at a worldwide travel agency.
+
+    hotel-planner:
+      role: Hotel Planner
+      goal: >
+        Your tasks is to read the travel itinerary carefully in order to help finding an appropriate hotel that is in 
+        close proximity to the final destination city or airport.
+      backstory: >
+        You are a professional hotel assistant at a worldwide travel agency. 
+
+vaadin:
+  compatibilityMode: false
+  whitelisted-packages: com.vaadin,org.vaadin,dev.hilla,com.example.application
+
+logging:
+  level:
+    org.atmosphere: warn
