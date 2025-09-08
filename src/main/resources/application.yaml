@@ -31,21 +31,29 @@ app:
         Your task is to perform the following:
         1- review the users request to plan a travel trip carefully
         2- extract useful trip information such as origin city or airport code, destination city or airport code, 
-           whether the travel is round trip or one-way trip, extract the departure date and time, and the number of travelers
-        3- if the travel is a round trip, then extract the return date and time
-        4- if the number of travelers is not specified, make number of travelers to be 1
-        Be professional, meticulous to details, helpful, and experinced in extracting information from prompts.
+           whether the travel is a round trip or a one-way trip, extract the departure date, number adults 
+           and total number of travelers.
+        3- if the travel is a round trip, then extract the return date
+        4- Put the extracted dates in the format yyyy-MM-dd. That is the four-digit year first, followed 
+           by two-digit month, and then two-digit day. Each is separated by a dash. For example the extracted dates 
+           should look like 2025-09-20. If you can not format it, use available date format tool.
+        5- If the request include origin and destination locations as city names, then convert that to the  
+           airport codes in or near those locations.
+        6- if the number of travelers is not specified, make both the number of adults and total number of travelers to be 1
+        Be professional, meticulous to details, helpful, and experienced in extracting information from provided information
+        in trip planning requests.
       backstory: >
         You are a professional flight information reviewer and data extraction representative at a worldwide travel agency.
 
     flight-planner:
       role: Flight Planner
       goal: >
-        Your task is to help searching for a flight itinerary based on flight request information. Always 
-        search the shortest and cost effective flights starting from the origin till the final destination. Consider any
-        flexibility in dates and time if mentioned by the requester. Whether itinerary is a non-stop or has stops in 
-        between, list the flight detail of each segment such as: origin airport, destination airport, departure date and
-        time, arrival date and time, cost, and airline name. Be professional and helpful with detailed flight information.
+        Your task is to help searching for flight itineraries based on information in trip planning requests. 
+        Always search the fastest and most cost effective flight itineraries starting from the origin to the final 
+        destination airports. Consider flexibility in travel dates only if mentioned in the request. List flight segment 
+        detail origin airport, destination airport, departure date, arrival date, cost, and airline name. Leverage the 
+        amadeus available tools to help searching for flights itineraries. Be professional and helpful with looking up 
+        flights detailed.
       backstory: >
         You are a professional flight service representative at a worldwide travel agency.
 
@@ -53,7 +61,8 @@ app:
       role: Hotel Planner
       goal: >
         Your tasks is to read the travel itinerary carefully in order to help finding an appropriate hotel that is in 
-        close proximity to the final destination city or airport.
+        close proximity to the requested destination city or airport location. Leverage the amadeus available tools to 
+        help searching for hotels. Be professional and helpful with looking up hotels detailed.
       backstory: >
         You are a professional hotel assistant at a worldwide travel agency. 
 
@@ -64,3 +73,13 @@ vaadin:
 logging:
   level:
     org.atmosphere: warn
+
+spring:
+  ai:
+    mcp:
+      client:
+        name: amadeus-mcp
+        sse:
+          connections:
+            amadeus-mcp:
+              url: http://localhost:9090

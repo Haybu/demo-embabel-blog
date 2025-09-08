@@ -20,10 +20,11 @@ public class PromptForm extends FormLayout {
     Button reset = new Button("Reset");
     Binder<UserPrompt> binder = new BeanValidationBinder<>(UserPrompt.class);
 
-    UserPrompt userInput;
+    UserPrompt userPrompt;
 
     public PromptForm() {
         addClassName("customer-form");
+        userPrompt = new UserPrompt();
         binder.bindInstanceFields(this);
 
         add(content, createButtonsLayout());
@@ -37,21 +38,25 @@ public class PromptForm extends FormLayout {
         reset.addClickShortcut(Key.ESCAPE);
 
         plan.addClickListener(event -> validateAndPlan());
-        reset.addClickListener(event -> fireEvent(new ResetEvent(this, userInput)));
+        reset.addClickListener(event -> fireEvent(new ResetEvent(this, userPrompt)));
 
         binder.addStatusChangeListener(e -> plan.setEnabled(binder.isValid()));
         return new HorizontalLayout(plan, reset);
     }
 
-    public void setUserInput(UserPrompt userInput) {
-        this.userInput = userInput;
-        binder.readBean(userInput);
+    public void reset() {
+        this.content.setValue(null);
+    }
+
+    public void setUserPrompt(UserPrompt userPrompt) {
+        this.userPrompt = userPrompt;
+        binder.readBean(userPrompt);
     }
 
     private void validateAndPlan() {
         try {
-            binder.writeBean(userInput);
-            fireEvent(new PlanEvent(this, userInput));
+            binder.writeBean(userPrompt);
+            fireEvent(new PlanEvent(this, userPrompt));
         } catch (ValidationException e) {
             e.printStackTrace();
         }
@@ -59,27 +64,27 @@ public class PromptForm extends FormLayout {
 
     // Events
     public static abstract class CustomerFormEvent extends ComponentEvent<PromptForm> {
-        private UserPrompt userInput;
+        private UserPrompt userPrompt;
 
-        protected CustomerFormEvent(PromptForm source, UserPrompt userInput) {
+        protected CustomerFormEvent(PromptForm source, UserPrompt userPrompt) {
             super(source, false);
-            this.userInput = userInput;
+            this.userPrompt = userPrompt;
         }
 
-        public UserPrompt getUserInput() {
-            return userInput;
+        public UserPrompt getUserPrompt() {
+            return userPrompt;
         }
     }
 
     public static class PlanEvent extends CustomerFormEvent {
-        PlanEvent(PromptForm source, UserPrompt userInput) {
-            super(source, userInput);
+        PlanEvent(PromptForm source, UserPrompt userPrompt) {
+            super(source, userPrompt);
         }
     }
 
     public static class ResetEvent extends CustomerFormEvent {
-        ResetEvent(PromptForm source, UserPrompt userInput) {
-            super(source, userInput);
+        ResetEvent(PromptForm source, UserPrompt userPrompt) {
+            super(source, userPrompt);
         }
     }
 

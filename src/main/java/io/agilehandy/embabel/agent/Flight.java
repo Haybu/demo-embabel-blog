@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 
 @JsonClassDescription("Trip Flight Detail")
 public record Flight(
-        List<FlightLeg>legs,
+        List<FlightSegment>segments,
         @JsonPropertyDescription("Flight total Cost")
         Double totalCost
 ) implements PromptContributor  {
@@ -18,7 +18,7 @@ public record Flight(
     @NotNull
     @Override
     public String contribution() {
-        String part1 = legs.stream().map(FlightLeg::contribution).collect(Collectors.joining("\n"));
+        String part1 = segments.stream().map(FlightSegment::contribution).collect(Collectors.joining("\n"));
         String part2 = "\nTotal Cost: " + totalCost;
         return part1 +  part2;
     }

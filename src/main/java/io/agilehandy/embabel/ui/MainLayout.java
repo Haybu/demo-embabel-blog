@@ -1,5 +1,8 @@
 package io.agilehandy.embabel.ui;
 
+import com.embabel.agent.api.common.autonomy.AgentInvocation;
+import com.embabel.agent.core.AgentPlatform;
+import com.embabel.agent.domain.io.UserInput;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.H2;
@@ -11,6 +14,9 @@ import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import io.agilehandy.embabel.agent.AgentService;
+import io.agilehandy.embabel.agent.Trip;
+
+import java.time.Instant;
 
 @PageTitle("Trip Planner Portal")
 @Route(value = "")
@@ -18,8 +24,10 @@ public class MainLayout extends VerticalLayout {
 
     PromptForm form;
     TextArea response = new TextArea("Trip Plan:");
+    private final AgentPlatform agentPlatform;
 
-    public MainLayout(AgentService agentService) {
+    public MainLayout(AgentService agentService, AgentPlatform agentPlatform) {
+        this.agentPlatform = agentPlatform;
         this.add(this.getHeader());
 
         response.setSizeFull();
@@ -63,11 +71,16 @@ public class MainLayout extends VerticalLayout {
     }
 
     public void planTrip(PromptForm.PlanEvent event) {
-        // TODO
+        var agentInvocation = AgentInvocation.create(agentPlatform, Trip.class);
+        UserInput userInput = new UserInput(event.getUserPrompt().getContent(), Instant.now());
+        Trip tripResult = agentInvocation.invoke(userInput);
+        String response = tripResult.getContent();
+        this.response.setValue(response);
     }
 
     public void resetForm(PromptForm.ResetEvent event) {
-        // TODO
+        this.response.setValue(null);
+        this.form.reset();
     }
 
 }
