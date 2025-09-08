@@ -15,15 +15,15 @@ app:
   trip-planner:
 
     flight-reviewer-llm:
-      model: gpt-4.1-nano
+      model: gpt-oss:20b
       temperature: 0.7
 
     flight-planner-llm:
-      model: gpt-4.1-nano
+      model: gpt-oss:20b
       temperature: 0.7
 
     hotel-planner-llm:
-      model: gpt-4.1-mini
+      model: gpt-oss:20b
 
     flight-reviewer:
       role: Flight Reviewer
@@ -72,10 +72,16 @@ vaadin:
 
 logging:
   level:
-    org.atmosphere: warn
+    com.embabel: INFO
+    com.embabel.agent.api.annotation.support.AgentMetadataReader: INFO
+    io.agilehandy.embabel: DEBUG
 
 spring:
+  profiles:
+    active: ollama
   ai:
+    ollama:
+      base-url: http://localhost:11434
     mcp:
       client:
         name: amadeus-mcp
@@ -83,3 +89,17 @@ spring:
           connections:
             amadeus-mcp:
               url: http://localhost:9090
+
+embabel:
+  models:
+    defaultLlm: gpt-oss:20b
+  llm-operations:
+    data-binding:
+      maxAttempts: 2
+  agent-platform:
+    ranking:
+      llm: gpt-oss:20b
+
+
+
+
