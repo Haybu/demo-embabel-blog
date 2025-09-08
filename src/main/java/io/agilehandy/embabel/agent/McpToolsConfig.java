@@ -34,11 +34,11 @@ public class McpToolsConfig {
                 Set.of(ToolGroupPermission.HOST_ACCESS),
                 mcpSyncClients,
                 callback ->
-                        callback.getToolDefinition().name().equalsIgnoreCase("FlightsSearch") ||
-                                callback.getToolDefinition().name().equalsIgnoreCase("HotelsSearch") ||
-                                callback.getToolDefinition().name().equalsIgnoreCase("ListAirports") ||
-                                callback.getToolDefinition().name().equalsIgnoreCase("ListCities") ||
-                                callback.getToolDefinition().name().equalsIgnoreCase("AirlineLookup") ||
+                        callback.getToolDefinition().name().contains("FlightsSearch") ||
+                                callback.getToolDefinition().name().contains("HotelsSearch") ||
+                                callback.getToolDefinition().name().contains("ListAirports") ||
+                                callback.getToolDefinition().name().contains("ListCities") ||
+                                callback.getToolDefinition().name().contains("AirlineLookup") ||
                                 callback.getToolDefinition().name().contains("trip") ||
                                 callback.getToolDefinition().name().contains("cities") ||
                                 callback.getToolDefinition().name().contains("airport") ||

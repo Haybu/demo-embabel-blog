@@ -16,14 +16,16 @@ public record FlightRequest(
         String destination,
         @JsonFormat(pattern = "yyyy-MM-dd")
         @JsonPropertyDescription("Travel departure date")
-        LocalDate travelDate,
+        LocalDate departureDate,
         @JsonFormat(pattern = "yyyy-MM-dd")
         @JsonPropertyDescription("Travel return date")
         LocalDate returnDate,
         @JsonPropertyDescription("whether the travel is round trip or one way")
         Boolean isRoundTrip,
-        @JsonPropertyDescription("Number of travelers")
-        int numberOfTravelers
+        @JsonPropertyDescription("Number of adults")
+        int numberOfAdults,
+        @JsonPropertyDescription("Maximum number of travelers")
+        int maxNumberOfTravelers
 ) implements PromptContributor  {
 
     @NotNull
@@ -31,9 +33,10 @@ public record FlightRequest(
     public String contribution() {
        return "Flight request: \nOrigin City or airport code: " + origin
                 + "\nDestination City or airport code: " + destination
-                + "\nNumber of travelers: " + numberOfTravelers
-                + "\nTravel date amd time: " + travelDate
-               + "\nReturn date amd time: " + returnDate
+               + "\nNumber of adults: " + numberOfAdults
+                + "\nmaximum number of travelers: " + maxNumberOfTravelers
+                + "\nTravel departure date: " + departureDate
+               + "\nTravel return date: " + returnDate
                + "\nWhether the trip is round trip: " + isRoundTrip
                ;
 
