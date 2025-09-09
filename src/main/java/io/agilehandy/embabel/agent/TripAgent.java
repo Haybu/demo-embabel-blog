@@ -3,6 +3,7 @@ package io.agilehandy.embabel.agent;
 import com.embabel.agent.api.annotation.AchievesGoal;
 import com.embabel.agent.api.annotation.Action;
 import com.embabel.agent.api.annotation.Agent;
+import com.embabel.agent.api.annotation.Export;
 import com.embabel.agent.api.common.OperationContext;
 import com.embabel.agent.domain.io.UserInput;
 import org.slf4j.Logger;
@@ -75,20 +76,20 @@ public class TripAgent {
                 .withPromptElements(request, tripConfig.flightPlanner())
                 .createObject("""
                         You have access to all available amadeus tools.
-                        Use the information below to Search for a most near by and affordable hotel with
-                        a rating of at least 4 stars.
-                        city or airport code: %s
+                        Use the information below to Search for a most nearby and affordable hotel with
+                        a rating of at least 3 stars.
+                        airport code: %s
                         checking in date: %s
                         checking out date: %s
-                        number of guests: %s
+                        total number of guests: %s
                         """.formatted(request.destination(), checkingInDate, checkingOutDate, numberOfDays)
                         , Hotel.class);
     }
 
     @AchievesGoal(description = """
-        Plan a trip of flights and a hotel based on specified origin and destination 
-        locations on certain dates
-        """)
+        Plan a trip by providing information about flights and hotels based on specified origin and destination 
+        locations on certain dates.
+        """, export = @Export(name = "planTrip", remote = true, startingInputTypes = {UserInput.class}))
     @Action
     public Trip trip(Flight flight, Hotel hotel) {
         return new Trip(flight, hotel);
